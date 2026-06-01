@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stackly | Route Not Found</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+
+        :root {
+            --accent: #3be7ff;
+            --accent-soft: rgba(59, 231, 255, 0.18);
+            --surface: rgba(16, 26, 49, 0.88);
+            --surface-soft: rgba(255, 255, 255, 0.05);
+            --border: rgba(59, 231, 255, 0.22);
+            --text: #f0f7ff;
+            --text-muted: rgba(240, 247, 255, 0.72);
+            --transition: all 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at 15% 20%, rgba(59, 231, 255, 0.12), transparent 22%),
+                        radial-gradient(circle at 85% 15%, rgba(159, 124, 255, 0.1), transparent 18%),
+                        linear-gradient(180deg, #040815 0%, #01030a 100%);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .background-grid {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 120px 120px;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .background-blur {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(59, 231, 255, 0.08), transparent 25%);
+            filter: blur(60px);
+            pointer-events: none;
+        }
+
+        .glass-card {
+            position: relative;
+            z-index: 2;
+            width: min(540px, calc(100% - 40px));
+            background: rgba(11, 20, 36, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-radius: 36px;
+            padding: 64px 44px;
+            box-shadow: 0 40px 110px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+            animation: slideUp 1s ease-out both;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(165deg, rgba(59, 231, 255, 0.18), rgba(159, 124, 255, 0.12));
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition);
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        .indicator {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            display: flex;
+            gap: 10px;
+            margin-bottom: 28px;
+            padding: 0 10px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+        }
+
+        .indicator span {
+            width: 12px;
+            height: 12px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #3be7ff, #8f77ff);
+            box-shadow: 0 0 18px rgba(59, 231, 255, 0.6);
+        }
+
+        .error-code {
+            font-size: clamp(5rem, 12vw, 7rem);
+            margin: 0;
+            align-items: center;
+            display: flex;
+            justify-content: center;
+            line-height: 0.9;
+            font-weight: 900;
+            letter-spacing: -0.08em;
+            color: transparent;
+            background: linear-gradient(135deg, #74e3ff, #9d7cff);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .title {
+            font-size: clamp(2rem, 4vw, 2.6rem);
+            margin: 18px 0 18px;
+            font-weight: 600;
+            color: #eef6ff;
+            align-items: center;
+            display: flex;
+            justify-content: center;
+        }
+
+        .description {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 36px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 30px;
+            border-radius: 18px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3be7ff, #6e8fff);
+            color: #020b16;
+            box-shadow: 0 20px 60px rgba(59, 231, 255, 0.22);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: #d8e8ff;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 24px 70px rgba(59, 231, 255, 0.28);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .btn-primary i,
+        .btn-secondary i {
+            font-size: 1.1rem;
+        }
+
+        .decor-dot {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: rgba(59, 231, 255, 0.2);
+            box-shadow: 0 0 28px rgba(59, 231, 255, 0.25);
+            animation: floatDot 6s ease-in-out infinite;
+        }
+
+        .dot-1 { top: 12%; left: 10%; animation-delay: 0s; }
+        .dot-2 { top: 22%; right: 12%; animation-delay: 1s; }
+        .dot-3 { bottom: 18%; left: 18%; animation-delay: 2s; }
+
+        @keyframes floatDot {
+            0%, 100% { transform: translateY(0); opacity: 0.9; }
+            50% { transform: translateY(-18px); opacity: 0.6; }
+        }
+
+        @media (max-width: 20px) {
+            .glass-card { padding: 44px 22px; }
+            .error-code { font-size: 5rem; }
+            .title { font-size: 2rem; }
+            .btn-group { width: 100%; flex-direction: column; }
+            .btn-primary,
+            .btn-secondary { justify-content: center; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-grid"></div>
+    <div class="background-blur"></div>
+    <div class="decor-dot dot-1"></div>
+    <div class="decor-dot dot-2"></div>
+    <div class="decor-dot dot-3"></div>
+
+    <div class="glass-card">
+        <div class="indicator">
+            <span></span>
+            Link disrupted • 404 error
+        </div>
+        <p class="error-code">404</p>
+        <h1 class="title">Waypoint Unavailable.</h1>
+        <p class="description">The route you requested is off-grid. Head back to the main dashboard or contact support to restore your connection.</p>
+
+        <div class="btn-group">
+            <a href="index.html" class="btn-primary">
+                <i class="ph ph-arrow-left"></i>
+                Return Home
+            </a>
+            <a href="javascript:history.back()" class="btn-secondary">
+                <i class="ph ph-chat-teardrop-text"></i>
+                Go Back
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>
